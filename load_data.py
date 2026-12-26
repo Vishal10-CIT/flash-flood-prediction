@@ -29,6 +29,9 @@ print(df.nlargest(10, "precipitation_sum"))
 df["flood"] = (df["precipitation_sum"] > 50).astype(int)
 print(df["flood"].value_counts())
 
+df["flood_news"] = df["time"].between("2019-10-18", "2019-10-22") | df["time"].between("2021-11-08", "2021-11-14")
+df["flood_news"] = df["flood_news"].astype(int)
+print(df["flood_news"].value_counts())
 # 7. CSV save
 os.makedirs("data", exist_ok=True)
 df.to_csv("data/rainfall.csv", index=False)
