@@ -6,7 +6,7 @@ url = "https://archive-api.open-meteo.com/v1/archive?latitude=11.41&longitude=76
 
 # 1. Data edukkuradhu
 response = requests.get(url, timeout=30)
-response.raise_for_status()   # request fail aana inga error kaatum
+response.raise_for_status()
 
 # 2. JSON -> Python dictionary
 data = response.json()
@@ -25,7 +25,11 @@ print("Duplicate dates:", df.duplicated(subset="time").sum())
 # 5. Top 10 mazhai naal
 print(df.nlargest(10, "precipitation_sum"))
 
-# 6. CSV save
+# 6. Proxy flood label (50mm-ku mela = 1)
+df["flood"] = (df["precipitation_sum"] > 50).astype(int)
+print(df["flood"].value_counts())
+
+# 7. CSV save
 os.makedirs("data", exist_ok=True)
 df.to_csv("data/rainfall.csv", index=False)
 print("Saved!")
