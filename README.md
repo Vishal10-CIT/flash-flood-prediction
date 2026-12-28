@@ -26,6 +26,7 @@ Nilgiris district (Tamil Nadu) ku flash flood risk predict panra ML project. Sma
 | Rainfall + elevation | 2 | 2 | 0.50 |
 | + rain_3day | 2 | 2 | 0.50 |
 | + 2023 event | 3 | 3 | 0.33 |
+| + Aug 2020 event | 4 | 4 | 1.00 (precision 0.03) |
 
 Precision very low (~0.01) because of `class_weight="balanced"` and few positive samples.
 
