@@ -34,7 +34,9 @@ df["flood_news"] = (
     df["time"].between("2019-10-18", "2019-10-22") |
     df["time"].between("2021-11-08", "2021-11-14")
 ).astype(int)
+df["rain_3day"] = df["precipitation_sum"].rolling(window=3, min_periods=1).sum()
 print(df["flood_news"].value_counts())
+print(df[["time", "precipitation_sum", "rain_3day"]].head())
 
 # 8. Elevation (single point, Ooty)
 df["elevation_m"] = 2231.0
